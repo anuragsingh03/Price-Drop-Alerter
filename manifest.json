@@ -1,14 +1,15 @@
 {
   "manifest_version": 3,
   "name": "Price Drop Alerter",
-  "version": "1.0",
-  "description": "Track prices on Amazon & Flipkart. Get notified when prices drop.",
+  "version": "2.0",
+  "description": "Track prices on Amazon & Flipkart. Get notified instantly when prices drop.",
   "permissions": [
     "storage",
     "alarms",
     "notifications",
     "tabs",
-    "activeTab"
+    "activeTab",
+    "scripting"
   ],
   "host_permissions": [
     "*://*.amazon.in/*",
