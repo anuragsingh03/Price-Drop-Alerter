@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      width: 340px;
+      background: #0d0d0d;
+      color: #f0f0f0;
+      min-height: 420px;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      right: -20px; top: -20px;
+      width: 100px; height: 100px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      right: 30px; bottom: -30px;
+      width: 80px; height: 80px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    .header-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      border: 1.5px solid rgba(255,255,255,0.3);
+    }
+    .header-icon img { width: 28px; height: 28px; object-fit: contain; }
+    .header-text h1 { font-size: 15px; font-weight: 700; color: white; }
+    .header-text p  { font-size: 11px; color: rgba(255,255,255,0.75); margin-top: 2px; }
+
+    /* ── Stats ── */
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-bottom: 1px solid #1e1e1e;
+    }
+    .stat {
+      padding: 12px 8px;
+      text-align: center;
+      border-right: 1px solid #1e1e1e;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-size: 20px; font-weight: 700;
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-lbl { font-size: 10px; color: #555; margin-top: 2px; }
+
+    /* ── Section ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px 6px;
+    }
+    .section-title { font-size: 10px; color: #444; text-transform: uppercase; letter-spacing: .6px; }
+    .count-badge {
+      font-size: 10px;
+      background: rgba(255,107,53,0.15);
+      color: #ff6b35;
+      padding: 2px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,107,53,0.2);
+    }
+
+    /* ── Product list ── */
+    .product-list { max-height: 280px; overflow-y: auto; }
+    .product-list::-webkit-scrollbar { width: 4px; }
+    .product-list::-webkit-scrollbar-track { background: #111; }
+    .product-list::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+
+    .product-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid #181818;
+      transition: background 0.2s;
+    }
+    .product-card:hover { background: #141414; }
+
+    .product-img-wrap {
+      width: 48px; height: 48px;
+      border-radius: 8px;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; overflow: hidden;
+    }
+    .product-img { width: 100%; height: 100%; object-fit: contain; }
+    .product-img-placeholder {
+      font-size: 22px;
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; height: 100%;
+    }
+
+    .product-info { flex: 1; overflow: hidden; }
+    .product-name {
+      font-size: 12px; color: #ddd;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+    .product-price-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .product-price {
+      font-size: 14px; font-weight: 700;
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .product-site {
+      font-size: 10px; padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .site-amazon  { background: #1a1200; color: #f7931e; border: 1px solid #2a1e00; }
+    .site-flipkart { background: #001a2a; color: #2874f0; border: 1px solid #002a40; }
+
+    .btn-row { display: flex; gap: 5px; }
+    .buy-btn {
+      font-size: 10px; padding: 3px 10px;
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white; border: none; border-radius: 5px; cursor: pointer;
+      font-weight: 600;
+    }
+    .buy-btn:hover { opacity: 0.9; }
+    .remove-btn {
+      font-size: 10px; padding: 3px 8px;
+      background: transparent; color: #555;
+      border: 1px solid #2a2a2a; border-radius: 5px; cursor: pointer;
+    }
+    .remove-btn:hover { color: #ef4444; border-color: #ef4444; }
+
+    /* ── Empty state ── */
+    .empty {
+      text-align: center;
+      padding: 28px 20px;
+    }
+    .empty-icon {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, rgba(255,107,53,0.15), rgba(247,147,30,0.1));
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      border: 1px solid rgba(255,107,53,0.2);
+    }
+    .empty h3 { font-size: 13px; color: #666; margin-bottom: 6px; }
+    .empty p  { font-size: 11px; color: #3a3a3a; line-height: 1.6; }
+    .empty .step {
+      display: flex; align-items: center; gap: 8px;
+      margin: 8px auto; max-width: 200px; text-align: left;
+    }
+    .step-dot {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(255,107,53,0.15);
+      border: 1px solid rgba(255,107,53,0.3);
+      color: #ff6b35; font-size: 10px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      padding: 10px 14px;
+      border-top: 1px solid #1a1a1a;
+      display: flex; gap: 8px;
+      background: #0d0d0d;
+    }
+    .footer button {
+      flex: 1; padding: 8px;
+      border-radius: 8px; font-size: 11px;
+      cursor: pointer; font-weight: 600;
+      border: 1px solid #2a2a2a;
+      background: #171717; color: #888;
+      transition: all 0.2s;
+    }
+    .footer button:hover { background: #1f1f1f; color: #ddd; }
+    .footer .primary {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white; border-color: transparent;
+    }
+    .footer .primary:hover { opacity: 0.9; }
+  </style>
+</head>
+<body>
+
+  <!-- Header with icon -->
+  <div class="header">
+    <div class="header-icon">
+      <img src="icons/icon48.png" alt="Price Drop Alerter icon">
+    </div>
+    <div class="header-text">
+      <h1>Price Drop Alerter</h1>
+      <p>Amazon &amp; Flipkart price tracker</p>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num" id="totalTracked">0</div>
+      <div class="stat-lbl">Tracking</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="totalDrops">0</div>
+      <div class="stat-lbl">Drops found</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="totalSaved">₹0</div>
+      <div class="stat-lbl">Total saved</div>
+    </div>
+  </div>
+
+  <!-- Product list -->
+  <div class="section-header">
+    <span class="section-title">Tracked Products</span>
+    <span class="count-badge" id="countBadge">0 items</span>
+  </div>
+
+  <div class="product-list" id="productList"></div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <button id="checkNowBtn">🔄 Check now</button>
+    <button class="primary" id="goShopBtn">🛍️ Shop &amp; earn</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
